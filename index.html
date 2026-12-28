@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday, Nilam</title>
+<meta name="claude:search" content="A vintage scrapbook birthday surprise for phones. Open a sealed letter, flip polaroid photos, play a video, unwrap a gift box and blow out candles on a cake.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1e6d0;--card:#fbf6ea;--ink:#3d2b20;--red:#9c3b2e;--sage:#7d8b69;--tan:#c8a77a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Special Elite',monospace;color:var(--ink);background:var(--paper) radial-gradient(rgba(120,85,45,.16) 1px,transparent 1.5px) 0 0/9px 9px;min-height:100vh;overflow-x:hidden;line-height:1.55}
+main{width:100%;max-width:760px;margin:0 auto;padding:clamp(20px,5vw,40px) clamp(14px,4vw,24px) 110px}
+h1,h2{font-family:'Playfair Display',serif;text-align:center;line-height:1.15}h1{font-size:2.5rem}h2{font-size:1.9rem;margin-bottom:6px}
+.hand{font-family:Caveat,cursive;font-size:1.45rem;line-height:1.25}.center{text-align:center}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.btn{display:block;margin:22px auto 0;background:var(--red);color:var(--card);padding:13px 24px;border-radius:4px;box-shadow:3px 4px 0 rgba(61,43,32,.35)}
+.btn:active{transform:translate(2px,3px);box-shadow:none}
+.screen{display:none}.screen.on{display:block;animation:in .6s ease}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.env{position:relative;width:min(100%,330px);height:215px;margin:56px auto 0;display:block;background:var(--tan);box-shadow:0 14px 26px rgba(61,43,32,.3)}
+.env .flap{position:absolute;inset:0 0 auto;height:120px;background:#b99463;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
+.env .front{position:absolute;inset:0;background:#d4b68a;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.env .note{position:absolute;left:8%;right:8%;top:16px;height:180px;background:var(--card);padding:30px;text-align:center;transition:transform .9s .7s;z-index:1}
+.env .seal{position:absolute;left:50%;top:96px;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:var(--red);color:var(--card);display:grid;place-items:center;font-size:1.7rem;z-index:4;box-shadow:inset 0 0 0 5px rgba(0,0,0,.12);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.env.open .flap{transform:rotateX(180deg);z-index:0}.env.open .note{transform:translateY(-105px)}.env.open .seal{display:none}
+.letter{background:var(--card) repeating-linear-gradient(transparent 0 31px,#d9c9a8 31px 32px);padding:32px 24px;margin-top:26px;box-shadow:0 8px 22px rgba(61,43,32,.22);transform:rotate(-.8deg);animation:in .8s}
+.letter p{font:500 1.42rem/32px Caveat,cursive;margin-bottom:32px}
+</style>
+<section class="screen on" id="s0">
+  <h1>Happy Birthday!</h1>
+  <p class="center">✨ A little surprise for you ✨</p>
+  <button class="env" id="env" aria-label="Open your letter"><span class="flap"></span><span class="note hand">For Nilam 💌</span><span class="front"></span><span class="seal">♥</span></button>
+  <p class="hand center" id="hint" style="margin-top:22px">tap the seal to open</p>
+  <div id="letter" hidden>
+    <div class="letter">
+      <p>Dear Nilam,</p>
+      <p>Happy birthday! I tried to fit all our silly conversations, random laughs and stupid ideas into one little page. They did not fit.</p>
+      <p>So here are a few favourites. Some moments were unforgettable. Some were very forgettable and we still bring them up.</p>
+      <p>Thank you for being my person for both kinds.</p>
+      <p style="text-align:right;margin:0">Love,<br>your partner in stupid ideas ♥</p>
+    </div>
+    <button class="btn" data-go="1">Let's begin! →</button>
+  </div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:1fr;gap:30px;margin-top:22px}
+.pol{perspective:1000px;width:min(100%,340px);margin:auto;display:block;aspect-ratio:4/5;position:relative;transform:rotate(-2deg)}
+.pol:nth-child(even){transform:rotate(2deg)}
+.pol::before{content:"";position:absolute;top:-10px;left:35%;width:30%;height:24px;background:rgba(200,167,122,.7);z-index:2}
+.pol .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s}
+.pol.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);padding:12px;box-shadow:0 8px 18px rgba(61,43,32,.3);display:flex;flex-direction:column}
+.face img{width:100%;flex:1;min-height:0;object-fit:cover;filter:sepia(.25) contrast(1.03)}
+.face span{display:block;text-align:center;padding-top:6px}
+.back{transform:rotateY(180deg);justify-content:center;gap:18px;padding:26px;text-align:center}
+@media (min-width:560px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.pol{width:100%;max-width:340px}}
+</style>
+<section class="screen" id="s1">
+  <h2>Our Memory Lane</h2><p class="hand center">tap a photo to flip it over</p>
+  <div class="gal" id="gal"></div>
+  <button class="btn" data-go="2">Next: a video for you →</button>
+</section>
+
+<style>
+.frame{margin-top:20px;background:#6b4a32;padding:14px;border:4px double var(--tan);box-shadow:0 12px 24px rgba(61,43,32,.35)}
+.view{position:relative;aspect-ratio:4/5;background:#241a14;overflow:hidden;color:var(--card);display:grid;place-items:center;text-align:center}
+.view img,.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view video{background:#17110d;z-index:1}
+.view .cap{position:absolute;bottom:0;left:0;right:0;background:rgba(36,26,20,.75);padding:8px;z-index:2}
+.play{width:84px;height:84px;border-radius:50%;background:var(--red);color:var(--card);font-size:2rem;z-index:2}
+.special{position:absolute;inset:0;z-index:3;background:var(--red);display:grid;place-content:center;gap:12px;padding:20px;animation:pop .8s}
+@keyframes pop{from{transform:scale(.2) rotate(-8deg);opacity:0}}
+</style>
+<section class="screen" id="s2">
+  <h2>A Video Just for You</h2>
+  <p class="hand center">Before you press play: you have made ordinary days much more fun than they had any right to be.</p>
+  <div class="frame"><div class="view" id="view"></div></div>
+  <p class="center" id="vnote" style="font-size:.8rem;margin-top:10px">Tap play to watch your birthday video.</p>
+  <button class="btn" data-go="3">Next: your gift →</button>
+</section>
+
+<style>
+.gift{position:relative;display:block;width:220px;height:230px;margin:80px auto 0}
+.box,.lid{position:absolute;left:10px;width:200px;background:var(--sage)}
+.box{bottom:0;height:150px;box-shadow:0 14px 22px rgba(61,43,32,.35)}
+.lid{left:0;width:220px;top:36px;height:48px;background:#8f9d79;z-index:2;transition:transform .8s .8s,opacity .8s .8s}
+.box::after,.lid::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:30px;margin-left:-15px;background:var(--red);transition:.6s}
+.bow{position:absolute;top:0;left:50%;margin-left:-45px;width:90px;height:40px;z-index:3;transition:.7s}
+.bow i{position:absolute;bottom:0;width:45px;height:30px;border:9px solid var(--red);border-radius:50%}.bow i+i{right:0}
+.gift.open .bow{transform:translateY(-70px) scale(1.8);opacity:0}.gift.open .box::after,.gift.open .lid::after{opacity:0}
+.gift.open .lid{transform:translate(90px,-140px) rotate(35deg);opacity:0}
+.gift:not(.open){animation:wig 2.4s infinite}@keyframes wig{6%{transform:rotate(-4deg)}12%{transform:rotate(4deg)}18%{transform:none}}
+.ticket{background:var(--card);border:2px dashed var(--red);padding:16px;text-align:center;margin-top:18px}
+</style>
+<section class="screen" id="s3">
+  <h2>The Mystery Gift Box</h2><p class="hand center" id="ghint">no shaking. okay, tap it.</p>
+  <button class="gift" id="gift" aria-label="Open the gift"><span class="bow"><i></i><i></i></span><span class="lid"></span><span class="box"></span></button>
+  <div id="prize" hidden>
+    <div class="letter"><p style="margin:0">Your real gift is something I can't wrap: someone who will always pick up, always laugh at the replay of an old joke, and always be on your side (even when your idea is terrible).</p></div>
+    <div class="ticket"><b>🎟 FRIENDSHIP COUPONS</b><p class="hand">One long gossip session, chai included<br>One "I told you so" you can cancel<br>Unlimited hype, no expiry date</p></div>
+    <button class="btn" data-go="4">Next: make a wish →</button>
+  </div>
+</section>
+
+<style>
+.cake{position:relative;width:280px;margin:100px auto 0}
+.candles{position:absolute;bottom:100%;left:20px;right:20px;display:flex;justify-content:space-around;align-items:flex-end}
+.candle{position:relative;width:34px;height:96px;display:flex;justify-content:center;align-items:flex-end}
+.candle::before{content:"";width:11px;height:54px;background:repeating-linear-gradient(45deg,var(--red) 0 6px,var(--card) 6px 12px)}
+.flame{position:absolute;top:12px;width:16px;height:27px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff6c4,#ffb02e 55%,#e0561f);box-shadow:0 0 22px 9px rgba(255,176,46,.55);animation:flick .35s infinite alternate}
+@keyframes flick{to{transform:scale(.88,1.08) rotate(4deg)}}
+.candle.out .flame{animation:smoke 1.4s forwards;background:#999;box-shadow:none}
+@keyframes smoke{to{opacity:0;transform:translateY(-34px) scale(1.6)}}
+.tier{height:66px;background:#e9b9a6;border-top:18px solid var(--card);border-radius:12px 12px 0 0;margin:0 24px}
+.tier+.tier{margin:0;height:82px;background:#8a5a44}
+.plate{height:12px;margin:0 -14px;background:var(--tan);border-radius:50%}
+</style>
+<section class="screen" id="s4">
+  <h2>Make a Wish!</h2><p class="hand center" id="chint">close your eyes, wish, then tap each candle or press blow</p>
+  <div class="cake"><div class="candles" id="candles"></div><div class="tier"></div><div class="tier"></div><div class="plate"></div></div>
+  <button class="btn" id="blow">🌬 Blow out the candles</button>
+  <button class="btn" id="mic" hidden style="background:var(--sage)">🎤 Blow into the mic</button>
+  <div id="final" hidden>
+    <div class="letter">
+      <p>Happy birthday, Nilam!</p>
+      <p>I hope this year is kind to you, and that whatever you just wished for is already on its way.</p>
+      <p>You are so special to me. Not only on birthdays, but on the boring Tuesdays, the bad days and the can't-stop-laughing days too.</p>
+      <p style="margin:0">Here's to more memories and even worse ideas. ♥</p>
+    </div>
+    <button class="btn" id="again">↺ Relive the surprise</button>
+  </div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:rgba(251,246,234,.95);border-top:2px dashed var(--tan);z-index:5}
+nav button{width:58px;height:48px;font-size:1.35rem;border-radius:6px}nav button.on{background:var(--tan)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+</style>
+<nav id="nav" hidden aria-label="Surprises"></nav>
+<button id="snd" hidden aria-label="Mute music" style="position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:0 3px 8px rgba(61,43,32,.3);z-index:8;font-size:1.3rem">🔊</button>
+<canvas id="fx"></canvas>
+
+<script>
+/* ===== EDIT ME ===== */
+const MUSIC = "";   // optional: "song.mp3" to use your own song instead of the music box
+const VIDEO = "video/Video%20Project%203%20(1).mp4";
+const PHOTOS = [
+ {src:"img/class.jpg",   date:"26 Oct 2021", cap:"Very serious students",  memory:"Exhibit A: proof that we once sat near actual study material.", joke:"Syllabus covered: 0%. Gossip covered: 100%."},
+ {src:"img/station.jpg", date:"28 Dec 2024", cap:"The 1 a.m. squad",       memory:"Tired, waiting under number 22, and still smiling for the selfie. Good company makes any wait shorter.", joke:"Sleep schedule: missing. Vibes: on time."},
+ {src:"img/white.jpg",   date:"28 Dec 2024", cap:"Main character energy",  memory:"That little smile that says 'I know something you don't know.'", joke:"Tell me immediately."},
+ {src:"img/lake.jpg",    date:"29 Nov 2026", cap:"Human luggage service",  memory:"The day gravity was optional and nobody could stop laughing.", joke:"No friends were dropped. Probably."}
+];
+/* =================== */
+const $=id=>document.getElementById(id);
+
+const cv=$("fx"),cx=cv.getContext("2d");let bits=[],raf=0;
+function party(n=140){
+  cv.width=innerWidth;cv.height=innerHeight;
+  for(let i=0;i<n;i++)bits.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*13,vy:-Math.random()*15-3,r:Math.random()*7+5,a:Math.random()*6,h:i%6==0,c:["#9c3b2e","#7d8b69","#c8a77a","#d9826b","#e0a83a"][i%5]});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits=bits.filter(p=>p.y<cv.height+30);
+  for(const p of bits){p.vy+=.28;p.vx*=.99;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=.1;cx.fillStyle=p.c;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);
+    if(p.h){cx.font=p.r*2.4+"px serif";cx.fillText("♥",0,0)}else cx.fillRect(0,0,p.r,p.r*.6);
+    cx.restore()}
+  raf=bits.length?requestAnimationFrame(tick):0;
+}
+
+const icons=["💌","📸","🎬","🎁","🎂"],names=["Letter","Memories","Video","Gift","Wish"];
+icons.forEach((ic,i)=>{const b=document.createElement("button");b.textContent=ic;b.setAttribute("aria-label",names[i]);b.onclick=()=>go(i);$("nav").append(b)});
+function go(i){
+  stopVideo();
+  document.querySelectorAll(".screen").forEach((s,n)=>s.classList.toggle("on",n==i));
+  [...$("nav").children].forEach((b,n)=>b.classList.toggle("on",n==i));
+  scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{$("nav").hidden=false;go(+b.dataset.go)});
+
+/* background music: starts on the first tap, since browsers block autoplay */
+let au=null,song=null,loop=0,muted=false,videoOn=false;
+const TUNE=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+function note(f,t,v){const o=au.createOscillator(),g=au.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g).connect(au.destination);o.start(t);o.stop(t+1.7)}
+function musicBox(){let t=au.currentTime+.1;for(const[f,d]of TUNE){note(f*2,t,.07);note(f/2,t,.025);t+=d*.62}loop=setTimeout(musicBox,(t-au.currentTime+1.5)*1000)}
+function ownSong(){song=new Audio(MUSIC);song.loop=true;song.volume=.35}
+function startMusic(){
+  $("snd").hidden=false;
+  if(MUSIC){ownSong();song.play().catch(()=>{})}
+  else{try{au=new(window.AudioContext||window.webkitAudioContext)();au.resume();musicBox()}catch(e){$("snd").hidden=true}}
+}
+function sync(){const off=muted||videoOn;if(song){off?song.pause():song.play().catch(()=>{})}if(au){off?au.suspend():au.resume()}}
+$("snd").onclick=()=>{muted=!muted;$("snd").textContent=muted?"🔇":"🔊";$("snd").setAttribute("aria-label",muted?"Play music":"Mute music");sync()};
+
+$("env").onclick=()=>{
+  if($("env").classList.contains("open"))return;
+  $("env").classList.add("open");startMusic();$("hint").textContent="you've got mail ♥";
+  setTimeout(()=>{$("letter").hidden=false;$("nav").hidden=false;go(0);party();$("letter").scrollIntoView({behavior:"smooth"})},1600);
+};
+
+PHOTOS.forEach(p=>{
+  const b=document.createElement("button");b.className="pol";
+  b.innerHTML=`<span class="in"><span class="face"><img src="${p.src}" alt="${p.cap}"><span class="hand">${p.cap} · ${p.date}</span></span><span class="face back"><span>${p.date}</span><span class="hand" style="font-size:1.8rem">${p.memory}</span><span class="hand" style="color:var(--red)">psst: ${p.joke}</span></span></span>`;
+  b.onclick=()=>b.classList.toggle("flip");$("gal").append(b);
+});
+
+let timer=0;
+function stopVideo(){clearTimeout(timer);videoOn=false;sync();$("view").innerHTML='<button class="play" aria-label="Play">▶</button>';$("view").firstChild.onclick=play}
+function special(){
+  videoOn=false;sync();
+  $("view").innerHTML='<div class="special"><h2>You are special! ⭐</h2><p class="hand">Like, limited-edition, no-refunds special.</p><button class="btn">↺ Replay</button></div>';
+  $("view").querySelector("button").onclick=play;party(100);
+}
+function montage(i=0){
+  if(i>=PHOTOS.length)return special();
+  const p=PHOTOS[i];
+  $("view").innerHTML=`<img src="${p.src}" alt="" style="animation:pop .8s"><div class="cap hand">${p.cap}</div>`;
+  timer=setTimeout(()=>montage(i+1),2600);
+}
+function play(){
+  clearTimeout(timer);
+  if(!VIDEO)return montage();
+  const v=document.createElement("video");v.src=VIDEO;v.controls=true;v.playsInline=true;v.preload="metadata";v.setAttribute("aria-label","Birthday video for Nilam");v.onended=special;v.onerror=()=>{videoOn=false;sync();montage()};
+  videoOn=true;sync();$("view").replaceChildren(v);v.play().catch(()=>{});
+}
+if(VIDEO)$("vnote").hidden=true;
+stopVideo();
+
+$("gift").onclick=()=>{
+  if($("gift").classList.contains("open"))return;
+  $("gift").classList.add("open");$("ghint").textContent="ta-daaa!";
+  setTimeout(()=>{party(180);$("prize").hidden=false;$("prize").scrollIntoView({behavior:"smooth"})},1500);
+};
+
+let done=false,stream=null,ac=null;
+for(let i=0;i<5;i++){
+  const c=document.createElement("button");c.className="candle";c.setAttribute("aria-label","Candle "+(i+1));
+  c.innerHTML='<span class="flame"></span>';c.onclick=()=>{c.classList.add("out");check()};$("candles").append(c);
+}
+function stopMic(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;ac.close()}}
+function check(){
+  if(done||[...$("candles").children].some(c=>!c.classList.contains("out")))return;
+  done=true;stopMic();$("blow").hidden=$("mic").hidden=true;$("chint").textContent="wish sent ✨";
+  setTimeout(()=>{party(260);$("final").hidden=false;$("final").scrollIntoView({behavior:"smooth"})},900);
+}
+function blowAll(){[...$("candles").children].forEach((c,i)=>setTimeout(()=>{c.classList.add("out");check()},i*220))}
+$("blow").onclick=blowAll;
+/* mic works when you host the file yourself over https; hidden inside claude.ai */
+const canMic=!window.claude&&!!navigator.mediaDevices?.getUserMedia;
+$("mic").hidden=!canMic;
+$("mic").onclick=async()=>{
+  if(stream)return;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    ac=new AudioContext();const an=ac.createAnalyser();ac.createMediaStreamSource(stream).connect(an);
+    const d=new Uint8Array(an.fftSize);let loud=0;$("mic").textContent="🎤 Listening… blow!";
+    (function listen(){if(!stream)return;an.getByteTimeDomainData(d);
+      const rms=Math.sqrt(d.reduce((s,v)=>s+(v-128)**2,0)/d.length);
+      loud=rms>30?loud+1:0;if(loud>8){stopMic();blowAll()}else requestAnimationFrame(listen)})();
+  }catch(e){$("mic").hidden=true;$("chint").textContent="mic is unavailable, so tap the candles instead"}
+};
+$("again").onclick=()=>location.reload();
+</script>
+</body>
+</html>
